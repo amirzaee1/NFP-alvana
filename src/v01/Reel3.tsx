@@ -36,7 +36,7 @@ new FontFace(BLACK_FONT, `url('${staticFile("fonts/Vazirmatn-Black.ttf")}') form
   })
   .catch(() => continueRender(blackHandle));
 
-type ClipCfg = { z: number; punch?: { at: number; to: number }[]; ty?: number; fx?: number; fy?: number };
+type ClipCfg = { z: number; punch?: { at: number; to: number }[]; ty?: number; fx?: number; fy?: number; push?: number };
 // z = base zoom; punch = timeline seconds where the frame punches in (masks jump cuts, lands key words)
 const CFG: Record<string, ClipCfg> = {
   c01: { z: 1.22 },
@@ -46,8 +46,8 @@ const CFG: Record<string, ClipCfg> = {
   c05: { z: 1.14, punch: [{ at: 15.5, to: 1.3 }] },
   c06: { z: 1.18 },
   d06: { z: 1.14, ty: 0.32 },
-  chest: { z: 1.22, fx: 0.34, fy: 0.2, ty: 0.3 },
-  note: { z: 1.35, fx: 0.55, fy: 0.9, ty: 0.6 },
+  e711a: { z: 1.45, ty: 0.27, push: 0.05 },
+  e711b: { z: 2.0, ty: 0.33, push: 0.09 },
   c06b: { z: 1.9, ty: 0.34 },
   c07: { z: 1.85, ty: 0.38 },
   c08: { z: 1.3, punch: [{ at: 37.05, to: 1.46 }] },
@@ -85,7 +85,7 @@ const ClipView: React.FC<{ id: string; ckey: string; dir: string; kind: string; 
     });
   }
   // slow push through the whole shot + a tiny settle on each cut
-  z *= 1 + (kind === "p" ? 0.1 : 0.04) * (frame / (dur * fps));
+  z *= 1 + (cfg.push ?? (kind === "p" ? 0.1 : 0.04)) * (frame / (dur * fps));
   z *= interpolate(frame, [0, 5], [1.035, 1], { extrapolateRight: "clamp", easing: Easing.out(Easing.quad) });
 
   const targetY = cfg.ty ?? 0.36;
@@ -303,7 +303,7 @@ const EndCard: React.FC = () => {
   return (
     <AbsoluteFill style={{ opacity: fadeIn, background: "#000" }}>
       <AbsoluteFill style={{ overflow: "hidden" }}>
-        <Img src={staticFile("reel01/end.jpg")} style={{ width: 1080 * 1.0, height: 1920, objectFit: "cover", objectPosition: "45% 30%", transform: `scale(${kb})`, filter: "blur(9px) brightness(0.42) saturate(0.8) sepia(0.15)" }} />
+        <OffthreadVideo src={staticFile("reel03/e017.mp4")} startFrom={14} muted style={{ width: 1080, height: 1920, objectFit: "cover", transformOrigin: "50% 25%", transform: `scale(${kb})`, filter: "blur(9px) brightness(0.42) saturate(0.8) sepia(0.15)" }} />
       </AbsoluteFill>
       <AbsoluteFill style={{ background: "radial-gradient(ellipse 80% 60% at 50% 48%, rgba(255,180,90,0.10), rgba(0,0,0,0.55) 100%)" }} />
       <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", direction: "rtl" }}>
