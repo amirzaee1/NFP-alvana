@@ -19,9 +19,9 @@ import { CAPTIONS2, TIMELINE2, TRACK2 } from "./data2";
 // Reel 02 — «بادیگاردِ تصویرت باش». Same talk footage, new lines.
 // The «مشت بزنم» line is cut; in its place a gold guard-frame locks around the speaker.
 export const REEL2_FPS = 30;
-export const REEL2_SEC = 29.5;
+export const REEL2_SEC = 28;
 export const REEL02_FRAMES = Math.round(REEL2_SEC * REEL2_FPS);
-export const REEL02_LOOK = [0.5, 1.8, 3.3, 4.4, 5.2, 5.6, 6.3, 7.6, 9.6, 10.9, 12.2, 13.2, 14.8, 16.6, 18.6, 19.7, 20.3, 21.6, 22.9, 25.0, 28.0];
+export const REEL02_LOOK = [0.5, 1.8, 3.3, 4.4, 5.2, 5.6, 6.3, 7.6, 9.6, 10.9, 12.2, 13.2, 14.8, 16.6, 18.6, 19.7, 20.3, 21.6, 22.9, 25.0, 27.4];
 
 const GOLD = "#F4C86E";
 const GOLD_HI = "#FFE2A3";
@@ -45,7 +45,7 @@ const CFG: Record<string, ClipCfg> = {
   note: { z: 1.35, fx: 0.55, fy: 0.9, ty: 0.6 },
   chest: { z: 1.22, fx: 0.34, fy: 0.2, ty: 0.3 },
   d06: { z: 1.14, ty: 0.32 },
-  d07: { z: 1.26, ty: 0.32 },
+  d07: { z: 1.12, ty: 0.32 },
   up: { z: 1.3, fx: 0.37, fy: 0.16, ty: 0.3 },
   d08: { z: 1.35, punch: [{ at: 19.61, to: 1.68 }] },
   d09: { z: 1.1, ty: 0.5 },
@@ -117,7 +117,7 @@ const Flashes: React.FC = () => {
   const { fps } = useVideoConfig();
   const t = frame / fps;
   const pulse = (s: number, a: number, d = 0.3) => interpolate(t, [s - 0.03, s, s + d], [0, a, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  let white = Math.max(pulse(LOCK, 0.6, 0.35), pulse(HERO.s + 0.16, 0.6, 0.22));
+  let white = Math.max(pulse(LOCK, 0.6, 0.35), pulse(HERO.s + 0.16, 0.4, 0.22));
   for (const s of SOFT_FLASH) white = Math.max(white, pulse(s, 0.32, 0.4));
   const black = Math.max(
     interpolate(t, [DIP.s - 0.12, DIP.s], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) *
@@ -177,6 +177,26 @@ const GuardFrame: React.FC = () => {
         ) : null}
       </div>
     </AbsoluteFill>
+  );
+};
+
+
+// Opening hook line (first ~2.7s), above the speaker.
+const HookLine: React.FC = () => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const t = frame / fps;
+  if (t > 2.75) return null;
+  const a = interpolate(t, [0.05, 0.35], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.out(Easing.cubic) });
+  const o = interpolate(t, [2.45, 2.75], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const lw = interpolate(t, [0.25, 0.9], [0, 260], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.out(Easing.cubic) });
+  return (
+    <div style={{ position: "absolute", top: 220, width: 1080, display: "flex", flexDirection: "column", alignItems: "center", opacity: a * o, direction: "rtl" }}>
+      <div style={{ fontFamily: BLACK_FONT, fontSize: 82, color: "#fff", transform: `translateY(${(1 - a) * 18}px)`, textShadow: "0 0 3px rgba(0,0,0,.9), 0 4px 22px rgba(0,0,0,.75)" }}>
+        یه تصویر تو ذهنته؟
+      </div>
+      <div style={{ width: lw, height: 4, marginTop: 14, background: GOLD, boxShadow: `0 0 14px ${GOLD}`, borderRadius: 2 }} />
+    </div>
   );
 };
 
@@ -308,6 +328,7 @@ const ReelBody: React.FC = () => {
       <Grade />
       <GuardFrame />
       <Flashes />
+      <HookLine />
       <Captions />
       <Hero />
     </AbsoluteFill>
