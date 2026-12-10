@@ -1,0 +1,76 @@
+{
+ "clips": [
+  {
+   "id": "c01",
+   "start": 0,
+   "dur": 3.2,
+   "fileIn": 0.0,
+   "srcIn": 0.0
+  },
+  {
+   "id": "c02",
+   "start": 3.2,
+   "dur": 2.56,
+   "fileIn": 0.5,
+   "srcIn": 24.62
+  },
+  {
+   "id": "c03",
+   "start": 5.76,
+   "dur": 3.8,
+   "fileIn": 0.15,
+   "srcIn": 0.15
+  },
+  {
+   "id": "c04",
+   "start": 9.56,
+   "dur": 2.4,
+   "fileIn": 0.5,
+   "srcIn": 6.85
+  },
+  {
+   "id": "c05",
+   "start": 11.96,
+   "dur": 5.83,
+   "fileIn": 0.5,
+   "srcIn": 10.62
+  },
+  {
+   "id": "c06",
+   "start": 17.79,
+   "dur": 10.42,
+   "fileIn": 0.5,
+   "srcIn": 0.96
+  },
+  {
+   "id": "c07",
+   "start": 28.21,
+   "dur": 6.35,
+   "fileIn": 0.05,
+   "srcIn": 27.1
+  },
+  {
+   "id": "c08",
+   "start": 34.56,
+   "dur": 4.68,
+   "fileIn": 0.5,
+   "srcIn": 35.1
+  },
+  {
+   "id": "c09",
+   "start": 39.24,
+   "dur": 4.08,
+   "fileIn": 0.5,
+   "srcIn": 43.12
+  },
+  {
+   "id": "c10",
+   "start": 43.32,
+   "dur": 1.95,
+   "fileIn": 0.5,
+   "srcIn": 48.3
+  }
+ ],
+ "total": 50.0,
+ "endStart": 45.27
+}
