@@ -17,6 +17,7 @@ import { LIGHTLOGO_FPS, LIGHTLOGO_FRAMES, LIGHTLOGO_LOOK, LightLogoVideo } from 
 import { DESK_FPS, DESK_FRAMES, DESK_LOOK, DeskVideo } from "./styles/studio-desk";
 import { ArtMotionCompositions } from "./styles/art-motion";
 import { REEL01_FRAMES, REEL01_LOOK, REEL_FPS as REEL01_FPS, Reel01 } from "./v01/Reel";
+import { REEL02_FRAMES, REEL02_LOOK, REEL2_FPS, Reel02 } from "./v01/Reel2";
 import { LOOKS, LOOK_FPS, LOOK_FRAMES, LOOK_PACK_FRAMES, LookPackReel, LookScene } from "./styles/look-pack";
 
 // Every video = one <Composition>. The style demos below are the reference films / starter templates (see STYLES.md).
@@ -59,6 +60,8 @@ export const RemotionRoot: React.FC = () => {
       {/* your videos */}
       <Composition id="V01-Reel-Silent" component={Reel01} durationInFrames={REEL01_FRAMES} fps={REEL01_FPS} width={1080} height={1920} />
       <Composition id="V01-Reel-Look" component={Reel01} durationInFrames={REEL01_LOOK.length} fps={REEL01_FPS} width={1080} height={1920} defaultProps={{ times: REEL01_LOOK }} />
+      <Composition id="V02-Reel-Silent" component={Reel02} durationInFrames={REEL02_FRAMES} fps={REEL2_FPS} width={1080} height={1920} />
+      <Composition id="V02-Reel-Look" component={Reel02} durationInFrames={REEL02_LOOK.length} fps={REEL2_FPS} width={1080} height={1920} defaultProps={{ times: REEL02_LOOK }} />
       <ArtMotionCompositions />
       {/* Look Pack: Glow Sketch, Chalkboard, Minimal Line, Lego, PS2, Explainer 3D (SVG, CPU-friendly). Card: styles/look-pack.md */}
       {LOOKS.map((l) => (
