@@ -19,7 +19,7 @@ ffmpeg -v error -y -i voice.wav -i "$M" \
  -i $S/body/heartbeat.wav -i $S/body/heartbeat.wav -i $S/transition/swell-bell.wav \
  -i $S/whoosh/soft-long.wav -i $S/whoosh/soft-long.wav -i $S/impact/subdrop-punch.wav -i $S/whoosh/cinematic.wav -i $S/impact/soft-thump.wav -i $S/impact/soft-thump.wav -i $S/whoosh/soft-long.wav \
  -filter_complex "
- [0:a]asplit=3[vo][key][vk];
+ [0:a]apad=whole_dur=51,asplit=3[vo][key][vk];
  $MUS;
  [musd]asplit=2[musm][muss];
  [2:a]adelay=27750|27750,volume=0.55[h1];
